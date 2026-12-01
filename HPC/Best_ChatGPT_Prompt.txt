@@ -1,0 +1,7 @@
+To understand topic I will give prompt "Explain the topic with example" Do we have any other chatgpt prompt is there to know topic better
+
+	Explain aws "code deploy and code pipeline" from basics to advanced level. Cover what it is, why we need it, what problem it solves, how it works internally, real-world examples, simple explanations, and comparisons with related technologies.
+	
+		What is GIT explain with Example for interview question also with example at basic level why we need it, what problem it solves,
+		
+Interesting (Meaningful) Vs Boring (Meaningless)

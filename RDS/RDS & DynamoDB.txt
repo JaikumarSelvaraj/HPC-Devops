@@ -1,0 +1,127 @@
+                       RDS and Dymodb
+                        
+what is 3 Tier Architecture
+    web(Apache)/App/Database Tier - Web service
+    
+    Web (IIS/ APache or Niginx) -> Public
+    App Server -> Ec2 -> Java(war) Tomcat -> Private
+    Database
+
+Advantage - Scalblity - Performance - availblity - Security - Maintenance    
+    
+RDS -> Relationsal Database service
+
+RDMS -> Relational Database Managmenet Service
+NOSQL -> NO SQL -> Unstrastructal Database (DynamoDB)
+
+    Structured
+    Semi-structured
+    unstructred
+    
+
+RDS (Structural Query Language)
+    Oralce,                  MS sql server, IBM DB2, MariaDB,
+            Mysql,PostgreSQL,                                  
+----------------------------------------------------------------------------------------------------------------------------------
+
+Top Level Component
+-----------------------
+Create RDS Mysql Database
+Connect RDS with Ec2 Instances 
+    Create RDS readreplica
+    Connect Readreplica with Ec2Instances
+
+Terminate the primary RDS instances
+Make sure Read replica become primaryone.
+
+
+Configuration & Creation
+-------------------------
+1)Create RDS Mysql Database
+    1.1)Create Subnet Group
+2)Create ReadReplica Mysql Database
+
+
+                                                Auroa DB...!
+
+Database - Aurora DB and RDS(AWS DB) 
+
+Aurora And RDS
+    -> Create Database -> Full configuration -> 
+    
+MySQL -> Fully Configuration  -> Free Tier -> Availablity and Durability                                                Engine Version (Default) -> 
+                                                                      [ Single-AZ Instance Deployment(1 instances) ] -> 
+                                                                      
+
+
+-> DB Instance Identifier                   -> Credentials Settings -> Master Username      -> Credentails Managmenet                           
+                         myRDS (Custome name)                                          admin                         Self Managed 
+                                                                                                                                -> Master Password
+                                                                                                                                
+                                                                                                                                
+Additional Credentails Settings                                                     -> Instances Configuration
+                               Database Autentication Option                                                   -> Burstable Classes(basic)
+                                                            Password Authentication                         
+                                                            
+                                                            
+                                                            
+Storage (Storage Type)                              -> Storage Autoscaling
+                     General Purpose SSD(gp2) -> 20 (GB)                    Enable Autoscaling
+                                                                                                1000 (GB)
+
+                                                                                                
+Connectivity                                        (Default VPC | AV zones )-> DB Subnet Group(For this we need to previously create subnet group)
+            Don't connect to an EC2 Compute Resource                                                                                            
+ 
+
+
+Public Access   -> Security Group (Allow all Traffic)-> Don't touch RDS Proxy -> DB Port :3306 -> Monitor Stuff leave as it is -> 
+            No
+            
+ 
+                           ABOVE ALL SETTING RELATED TO RDS BELOW ARE REALTED TO MYSQL
+  
+  
+Database option           DB parameter group       Backup (Enable backup)                   Enable deletion Protection(Disable)
+            name(greensDB)                  default                     Backup Window(none)
+
+RDS is high cost in $
+
+NOTE: All the setting & configuration is simple Straight Forward
+
+                                    ----------------------------------------------
+                                    
+Choose RDS -> End Points               
+
+Create Linux Machine                                    connect RDS(Mysql)
+                    Ubuntu  c7i-flexlarge(2vcpu 4 GM RAM)                  
+
+NOTE: username - ubuntu
+
+mysql -h RDS-endpoint -P 3306 -u <username> -p (Don't give password directly)
+
+mysql> show databases;(choose greenDB)
+use greensDB;
+show tables;
+                                   ----------------------------------------------
+                                    
+                                                Multi AZ(Availblity Zone) -> Why Hight Availblity -> As of now Single AZ (Above Configuration Setting)
+    
+Interview They will ask about Multi AZ
+
+Database is Very Sensitive
+
+Read Replica -> Read/write
+
+Real Time -> 
+
+
+Create read replica ->                      -> similar to source db
+                        No Write operation
+                        
+                        
+                                    ----------------------------------------------
+                                            DynampoDB - NoSQL
+
+Terraform state file(memory)
+-
